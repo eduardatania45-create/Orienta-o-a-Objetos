@@ -1,0 +1,183 @@
+
+package Secretaria;
+
+import java.util.Scanner;
+
+public class SistemaAcademico {
+
+    public static void main(String[] args) {
+
+        Scanner entrada = new Scanner(System.in);
+
+        int tentativas = 0;
+        boolean acessoPermitido = false;
+
+        // ETAPA 1 - LOGIN DO PROFESSOR
+
+        while (tentativas < 3 && acessoPermitido == false) {
+
+            System.out.println("================================");
+            System.out.println("BEM-VINDO AO SISTEMA ACADEMICO");
+            System.out.println("================================");
+
+            String usuario;
+
+            System.out.println("Digite seu usuario:");
+            usuario = entrada.nextLine();
+
+            String senha;
+
+            System.out.println("Digite sua senha:");
+            senha = entrada.nextLine();
+
+            if (usuario.equals("professor") && senha.equals("12345")) {
+
+                System.out.println("ACESSO PERMITIDO!");
+                acessoPermitido = true;
+
+            } else {
+
+                System.out.println("ACESSO NEGADO!");
+
+                tentativas++;
+
+                System.out.println("Tentativas restantes: " + (3 - tentativas));
+
+                if (tentativas == 3) {
+
+                    System.out.println("ACESSO BLOQUEADO POR 10 SEGUNDOS");
+
+                    try {
+
+                        Thread.sleep(10000);
+
+                    } catch (InterruptedException e) {
+
+                        System.out.println("A pausa foi interrompida.");
+
+                    }
+
+                    tentativas = 0;
+
+                    System.out.println("SISTEMA LIBERADO! TENTE NOVAMENTE.");
+
+                }
+
+            }
+
+        }
+
+        // ETAPA 2 - CADASTRO DOS ALUNOS
+
+        if (acessoPermitido == true) {
+
+            String[] nomes = new String[3];
+            String[] presencas = new String[3];
+            double[] notas = new double[3];
+
+            System.out.println("\n================================");
+            System.out.println("CADASTRO ACADEMICO DOS ALUNOS");
+            System.out.println("================================");
+
+            for (int i = 0; i < 3; i++) {
+
+                System.out.println("\nCadastro do aluno " + (i + 1));
+
+                System.out.println("Digite o nome do aluno:");
+                nomes[i] = entrada.nextLine();
+
+                // VALIDACAO DA PRESENCA
+
+                do {
+
+                    System.out.println("O aluno estava presente? (S/N)");
+                    presencas[i] = entrada.nextLine();
+
+                    if (!presencas[i].equalsIgnoreCase("S") &&
+                        !presencas[i].equalsIgnoreCase("N")) {
+
+                        System.out.println("Digite somente S ou N!");
+
+                    }
+
+                } while (!presencas[i].equalsIgnoreCase("S") &&
+                         !presencas[i].equalsIgnoreCase("N"));
+
+                // VALIDACAO DA NOTA
+
+                do {
+
+                    System.out.println("Digite a nota do aluno (0 a 10):");
+
+                    try {
+
+                        notas[i] = Double.parseDouble(entrada.nextLine());
+
+                        if (notas[i] < 0 || notas[i] > 10) {
+
+                            System.out.println("Nota invalida! Digite entre 0 e 10.");
+
+                        }
+
+                    } catch (NumberFormatException e) {
+
+                        notas[i] = -1;
+
+                        System.out.println("Digite um numero valido!");
+
+                    }
+
+                } while (notas[i] < 0 || notas[i] > 10);
+
+            }
+
+            // ETAPA 3 - RELATORIO ACADEMICO
+
+            System.out.println("\n================================");
+            System.out.println("RELATORIO ACADEMICO");
+            System.out.println("================================");
+
+            for (int i = 0; i < 3; i++) {
+
+                System.out.println("\nAluno: " + nomes[i]);
+                System.out.println("Nota: " + notas[i]);
+
+                if (presencas[i].equalsIgnoreCase("S")) {
+
+                    System.out.println("Presenca: Presente");
+
+                } else {
+
+                    System.out.println("Presenca: Ausente");
+
+                }
+
+                if (notas[i] >= 7 && presencas[i].equalsIgnoreCase("S")) {
+
+                    System.out.println("Situacao: APROVADO");
+
+                } else {
+
+                    System.out.println("Situacao: ATENCAO");
+
+                }
+
+            }
+
+            // ETAPA 4 - ENCERRAMENTO
+
+            System.out.println("\n================================");
+            System.out.println("ENCERRAMENTO DO SISTEMA");
+            System.out.println("================================");
+
+            System.out.println("Professor, seus registros foram realizados.");
+            System.out.println("Obrigado por utilizar o sistema!");
+            System.out.println("Ate a proxima!");
+
+        }
+
+        entrada.close();
+
+    }
+
+}
